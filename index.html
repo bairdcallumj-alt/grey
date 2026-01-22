@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>George Grey & the Kīngitanga — Power, “Threat”, and the Waikato Invasion (Y7–Y8)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600..800&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0c0c0d;
+      --card:#121214;
+      --ink:#f2f2f3;
+      --muted:#b5b5b8;
+      --line:#2a2a2f;
+      --accent:#e6b800;           /* gold */
+      --accent-2:#7aa6ff;         /* soft blue for frames */
+      --accent-bad:#d9534f;       /* red */
+      --accent-good:#26a269;      /* green */
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;line-height:1.55}
+    .container{max-width:1000px;margin:0 auto;padding:1rem}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+    .banner{padding:1.2rem 1.2rem 1rem;margin:1rem 0;text-align:center}
+    .title{font-family:Cinzel,serif;font-weight:800;letter-spacing:.4px;margin:.2rem 0 .4rem}
+    .subtitle{color:var(--muted);margin:.3rem 0 0}
+    .controls{display:flex;flex-direction:column;align-items:center;gap:.6rem;margin-top:.8rem;flex-wrap:wrap}
+    .btn{background:#1c1c20;border:1px solid var(--line);color:var(--ink);padding:.55rem .8rem;border-radius:12px;cursor:pointer;font-weight:600}
+    .btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+    .tabs{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-left:0!important}
+    details{border-top:1px solid var(--line)}
+    summary{cursor:pointer;padding:1rem;font-weight:800;letter-spacing:.3px}
+    details[open]>summary{color:var(--accent)}
+    .content{padding:0 1rem 1rem}
+    .story p{margin:.6rem 0}
+    .pull-quote{margin:.8rem 0 0;border-left:4px solid var(--accent);padding:.6rem 0 .6rem .8rem;color:var(--muted);font-style:italic}
+    .stop{
+      margin:.6rem 0 .2rem;
+      padding:.9rem;
+      border:1px solid var(--accent-2);
+      border-left:4px solid var(--accent);
+      border-radius:12px;
+      background:#15161a;
+      color:#e8e9ed;
+      box-shadow:0 2px 8px rgba(0,0,0,.25);
+      font-size:1rem
+    }
+    .q-list{counter-reset:q}
+    .q-list li{margin:.6rem 0}
+    .q-list li::before{counter-increment:q;content:counter(q) ".";margin-right:.5rem;color:var(--accent);font-weight:800}
+    .truefalse-list{list-style:none;padding-left:0;margin:0}
+    .truefalse-list li{margin:.5rem 0;padding:.6rem;border:1px solid var(--line);border-radius:10px;background:#111111;color:var(--ink)}
+    .frame{border:2px solid var(--accent-2);border-radius:16px;background:#111111;padding:1rem}
+    .frame textarea{width:100%;background:#1a1a1a;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.6rem;margin:.3rem 0}
+    .preview{border:1px dashed var(--accent);border-radius:12px;padding:1rem;margin-top:1rem;min-height:3rem;color:var(--ink)}
+    .symbol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+    .symbol-card{border:1px solid var(--line);border-radius:16px;padding:1rem;background:#15161a;display:flex;flex-direction:column;gap:.6rem;color:var(--ink)}
+    .symbol-icon{font-size:2rem}
+    .choices{display:flex;flex-direction:column;gap:.4rem}
+    .choice-btn{background:#202028;border:1px solid #3a3a44;border-radius:10px;padding:.6rem .7rem;text-align:left;cursor:pointer;color:#f0f1f6;font-weight:600}
+    .choice-btn:hover{border-color:var(--accent);background:#262636}
+    .choice-btn.correct{border-color:var(--accent-good);outline:2px solid var(--accent-good)}
+    .choice-btn.wrong{border-color:var(--accent-bad);outline:2px solid var(--accent-bad)}
+    .status{font-size:.9rem;color:var(--muted)}
+    .tab-btn.active{box-shadow:inset 0 -2px 0 var(--accent)}
+    .footer-note{color:var(--muted);font-size:.9rem;text-align:center;padding:1rem 0 2rem}
+    .source-box{margin-top:1rem}
+    .source-box .muted{color:var(--muted)}
+    @media print{.controls{display:none} summary{cursor:default} .choice-btn{cursor:default}}
+  </style>
+</head>
+<body>
+  <header class="banner card">
+    <h1 class="title">George Grey & the Kīngitanga</h1>
+    <p class="subtitle">Focus: <strong>Power, “Threat”, and Decision‑Making</strong> — <strong>Y7–Y8 Reading</strong></p>
+    <div class="controls">
+      <div class="tabs" style="margin-left:auto;display:flex;gap:.4rem">
+        <button class="btn tab-btn" data-tab="story">Story & Activities</button>
+        <button class="btn tab-btn" data-tab="context">Background</button>
+      </div>
+      <button class="btn" id="openAll">Open all</button>
+      <button class="btn" id="closeAll">Close all</button>
+      <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- STORY TAB -->
+    <section id="storySection" class="card" style="padding:1rem 1rem 0">
+      <!-- Part 1 -->
+      <details open>
+        <summary>Part 1 — A Colony Under Pressure</summary>
+        <div class="content story">
+          <p id="part1"><em>By the early 1860s, the colony was tense.</em> Settlers wanted more land. Many Māori communities had already seen how fast land could be lost through sales, debt, and government pressure. Across the Waikato, Māori leaders supported the Kīngitanga — a movement created to protect whenua, strengthen unity, and stop uncontrolled land sales. But some colonial leaders read that unity differently. To them, Māori organising together looked like danger.</p>
+          <div class="pull-quote">“When a group gains unity and influence, others may feel their power is at risk.”</div>
+          <div class="stop"><strong>Stop point (Y7):</strong> Identify the <em>rising tension</em>. What pressures were shaping decisions on both sides?</div>
+          <div class="stop"><strong>Stop point (Y8):</strong> Explain the difference between a <em>defensive movement</em> and a <em>rebellion</em>. Why might people confuse the two?</div>
+        </div>
+      </details>
+
+      <!-- Part 2 -->
+      <details>
+        <summary>Part 2 — Two Possible Paths</summary>
+        <div class="content story">
+          <p id="part2">When Governor George Grey returned, he faced a choice. The Crown could treat the Kīngitanga as a political partner and negotiate carefully. Or it could treat the Kīngitanga as a rival authority and crush it. Some Māori leaders, including Wiremu Tāmihana, pushed for peaceful solutions and clear agreements. But Grey believed that “two governments” could not exist in the same place. In his mind, the Kīngitanga had to be neutralised — not negotiated with.</p>
+          <div class="pull-quote">“If you decide someone is a ‘threat’, you don’t have to listen to them — you only have to stop them.”</div>
+          <div class="stop"><strong>Stop point (Y7):</strong> What were the <em>two paths</em> available here? Which path increases trust? Which destroys it?</div>
+          <div class="stop"><strong>Stop point (Y8):</strong> Who gets to define what counts as a “threat”? What happens when the most powerful side controls that definition?</div>
+        </div>
+      </details>
+
+      <!-- Part 3 -->
+      <details>
+        <summary>Part 3 — Naming the “Threat”</summary>
+        <div class="content story">
+          <p id="part3">Before soldiers marched, words did the work. The Kīngitanga was increasingly described as disloyal, rebellious, or obstructive. This language mattered because it made military action seem reasonable. If the public is told a “danger” is growing, then force can be presented as protection. Historian Frank Walton explains that Māori political organisation was treated with suspicion by colonial leaders, even when Māori leaders attempted peaceful contact and negotiation.</p>
+          <div class="pull-quote">“Language can turn a political disagreement into a ‘security problem’.”</div>
+          <div class="stop"><strong>Stop point (Y7):</strong> Identify persuasive words that could shape public opinion (e.g., “rebellion”, “danger”, “loyal”). How do these words push readers?</div>
+          <div class="stop"><strong>Stop point (Y8):</strong> Explain how <em>framing</em> works: how can the same event be framed as either “defence” or “aggression”?</div>
+        </div>
+      </details>
+
+      <!-- Part 4 -->
+      <details>
+        <summary>Part 4 — Action Before Talk</summary>
+        <div class="content story">
+          <p id="part4">The key moment was the choice to act first. The Crown’s forces moved into Waikato, crossing boundaries that many Waikato Māori saw as a line that should not be crossed. This was not a response to a single battle on the colony’s doorstep — it was a pre‑emptive strike aimed at breaking the Kīngitanga’s power. Once war began, the consequences spread fast: villages were threatened, communities displaced, and the conflict set the stage for large‑scale land confiscations.</p>
+          <div class="pull-quote">“Pre‑emptive action means you strike before the other side has attacked.”</div>
+          <div class="stop"><strong>Stop point (Y7):</strong> What does <em>pre‑emptive</em> mean? How is it different from self‑defence?</div>
+          <div class="stop"><strong>Stop point (Y8):</strong> What changes once force is used? List what becomes harder (or impossible) after violence begins.</div>
+        </div>
+      </details>
+
+      <!-- Part 5 -->
+      <details>
+        <summary>Part 5 — The Wounds That Remain</summary>
+        <div class="content story">
+          <p id="part5">After the invasion, the damage did not end. Walton’s writing shows how land loss and Crown decisions created long‑term harm for communities in the wider Manukau and South Auckland region — including economic loss, social disruption, and ongoing grievance. These impacts did not fade after a single generation. They carried forward through families, place names, access to resources, and trust. The story is not only about battles. It is also about what happens when leaders choose neutralisation over negotiation.</p>
+          <div class="pull-quote">“History doesn’t end when fighting stops. The effects can last for decades.”</div>
+          <div class="stop"><strong>Stop point (Y7):</strong> Identify two short‑term and two long‑term consequences described in this part.</div>
+          <div class="stop"><strong>Stop point (Y8):</strong> Make a judgement: was this outcome inevitable, or shaped by choices? Use evidence from the text.</div>
+        </div>
+      </details>
+
+      <!-- Activity 1 -->
+      <details>
+        <summary>Comprehension &amp; Analysis — Structure, Perspective, and Power</summary>
+        <div class="content">
+          <ol class="q-list">
+            <li>What is the main conflict in this text? Write it in one sentence.</li>
+            <li>Find one example of <strong>cause and effect</strong> in Parts 1–4 and explain it.</li>
+            <li>How does the text show that the Kīngitanga can be seen as <em>defensive</em> rather than <em>aggressive</em>?</li>
+            <li>Where do you see <strong>framing</strong> (language that pushes the reader toward a judgement)? Give one example.</li>
+            <li>What is the author’s main message about <strong>choices</strong> and <strong>consequences</strong>?</li>
+          </ol>
+        </div>
+      </details>
+
+      <!-- Activity 2 -->
+      <details>
+        <summary>True or False — Reading Like a Historian</summary>
+        <div class="content">
+          <p>Decide if each statement is <strong>True</strong> or <strong>False</strong>, and explain why using evidence from the text.</p>
+          <ul class="truefalse-list">
+            <li>1. The Kīngitanga was created to unite iwi and protect land from rapid loss.</li>
+            <li>2. Grey’s government treated the Kīngitanga as a political partner and prioritised negotiation.</li>
+            <li>3. Describing a group as a “threat” can make force seem more acceptable to the public.</li>
+            <li>4. The Waikato invasion had long‑term effects that continued beyond the fighting.</li>
+            <li>5. The text suggests leaders’ choices shaped what happened, not just “inevitable conflict”.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- Activity 3 -->
+      <details>
+        <summary>Symbol Match — What Each Symbol Represents</summary>
+        <div class="content">
+          <div id="symbolMatch" class="symbol-grid"></div>
+          <p class="status" id="symbolStatus">Match each symbol to the most fitting idea. ✅ turns green when correct.</p>
+        </div>
+      </details>
+
+      <!-- Activity 4 -->
+      <details open>
+        <summary>Self/Peer Paragraph Builder — Evidence → Explanation → Conclusion</summary>
+        <div class="content frame">
+          <label><strong>Step 1:</strong> Paste a short piece of evidence (a phrase or sentence from the text)</label>
+          <textarea id="quote" rows="2" placeholder="e.g. 'Grey believed two governments could not exist in the same place.'"></textarea>
+
+          <label><strong>Step 2:</strong> Explain what it shows about power, perspective, or decision‑making</label>
+          <textarea id="explanation" rows="2" placeholder="e.g. This shows Grey framed political unity as a threat, which made force seem justified rather than negotiation."></textarea>
+
+          <label><strong>Step 3:</strong> Write your conclusion (your judgement)</label>
+          <textarea id="conclusion" rows="2" placeholder="e.g. This suggests the invasion was a choice shaped by fear of losing control, not an unavoidable event."></textarea>
+
+          <button class="btn" onclick="buildParagraph()">Build My Paragraph</button>
+
+          <div id="output" class="preview" style="display:none;"></div>
+          <p id="copyPrompt" style="display:none;color:var(--accent);margin-top:.5rem;">✅ Copy this paragraph into your book.</p>
+        </div>
+      </details>
+
+      <!-- Sources -->
+      <details class="source-box">
+        <summary>Sources (for teachers &amp; extensions)</summary>
+        <div class="content">
+          <p class="muted"><strong>Core classroom source used in this reading:</strong></p>
+          <ul class="truefalse-list">
+            <li><strong>Walton, Frank.</strong> (1999). <em>Manukau South Auckland: Wounds of the Land</em>. (Unpublished teaching/reading resource). Used for background, interpretation, and regional consequences.</li>
+          </ul>
+          <p class="muted" style="margin-top:.8rem">Note: This student text is a simplified, classroom‑appropriate interpretation built from historical writing. Encourage students to discuss how language and perspective shape historical narratives.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- CONTEXT TAB -->
+    <section id="contextSection" class="card" style="padding:1rem; display:none; margin-top:1rem">
+      <h2 class="title" style="font-size:1.6rem;margin-top:.4rem">Background</h2>
+      <p class="subtitle">Use this tab first if students need extra context before reading the story.</p>
+
+      <details open>
+        <summary>1) Who was George Grey?</summary>
+        <div class="content">
+          <ul class="q-list">
+            <li><strong>Role:</strong> British colonial governor of New Zealand (served more than once).</li>
+            <li><strong>Power:</strong> Could influence law, policing, military decisions, and how the Crown responded to Māori political movements.</li>
+            <li><strong>Belief:</strong> He acted as if only one authority could exist — the Crown’s.</li>
+            <li><strong>Impact:</strong> His decisions shaped whether the Crown negotiated or used force.</li>
+          </ul>
+          <div class="stop"><strong>Quick check:</strong> In one sentence, explain why a governor’s beliefs matter in a conflict.</div>
+        </div>
+      </details>
+
+      <details>
+        <summary>2) What was the Kīngitanga?</summary>
+        <div class="content">
+          <ul class="q-list">
+            <li><strong>What it was:</strong> A Māori political movement (formed in the 1850s).</li>
+            <li><strong>Why it formed:</strong> To protect land, strengthen unity, and respond to rapid land loss and Crown pressure.</li>
+            <li><strong>Key idea:</strong> Māori leaders wanted a stronger collective voice, including the idea of a Māori King.</li>
+            <li><strong>Misunderstanding (or misrepresentation):</strong> Some colonial leaders treated it as rebellion rather than political organisation.</li>
+          </ul>
+          <div class="stop"><strong>Quick check:</strong> What is the difference between “organising politically” and “rebelling”?</div>
+        </div>
+      </details>
+
+      <details>
+        <summary>3) Big idea for this reading</summary>
+        <div class="content frame">
+          <p><strong>This text asks:</strong> What happens when powerful leaders decide a group is a “threat” and choose to neutralise them rather than negotiate?</p>
+          <ul class="q-list">
+            <li>How does language justify action?</li>
+            <li>What choices were possible?</li>
+            <li>Who paid the cost — and for how long?</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    George Grey & the Kīngitanga — Power, “Threat”, and Decision‑Making (Y7–Y8)<br/>
+    © Manurewa Intermediate – Literacy | Built for critical reading and discussion.
+  </footer>
+
+  <script>
+    // Controls
+    document.getElementById('openAll').addEventListener('click',()=>{
+      document.querySelectorAll('details').forEach(d=>d.open=true);
+    });
+    document.getElementById('closeAll').addEventListener('click',()=>{
+      document.querySelectorAll('details').forEach(d=>d.open=false);
+    });
+
+    // Paragraph Builder
+    function buildParagraph(){
+      const quote=document.getElementById('quote').value.trim();
+      const explanation=document.getElementById('explanation').value.trim();
+      const conclusion=document.getElementById('conclusion').value.trim();
+      const output=document.getElementById('output');
+      const prompt=document.getElementById('copyPrompt');
+
+      if(quote && explanation && conclusion){
+        const safeQuote = quote.replace(/</g,"&lt;").replace(/>/g,"&gt;");
+        output.innerHTML = `In the text, it states, <em>“${safeQuote}”</em> ${explanation} From this, we can conclude that ${conclusion}`;
+        output.style.display="block";
+        prompt.style.display="block";
+      } else {
+        output.style.display="none";
+        prompt.style.display="none";
+        alert("Please add evidence, an explanation, and a conclusion before building your paragraph.");
+      }
+    }
+
+    // -------- Symbol Match --------
+    const symbolData = [
+      {
+        icon:"👑", title:"Crown",
+        idea:"Authority / who holds power",
+        correct:"Grey believed only one authority could exist.",
+        choices:[
+          "Grey believed only one authority could exist.",
+          "The movement was created to protect land from rapid loss.",
+          "Long-term impacts continued after fighting stopped."
+        ]
+      },
+      {
+        icon:"🤝", title:"Handshake",
+        idea:"Negotiation / the path not taken",
+        correct:"Negotiation was possible, but neutralisation was chosen.",
+        choices:[
+          "Negotiation was possible, but neutralisation was chosen.",
+          "Words like 'threat' can shape public opinion.",
+          "Crossing boundaries changed the conflict."
+        ]
+      },
+      {
+        icon:"🗣️", title:"Speech",
+        idea:"Framing / how language justifies action",
+        correct:"Calling a group a 'threat' can make force seem reasonable.",
+        choices:[
+          "Calling a group a 'threat' can make force seem reasonable.",
+          "The Kīngitanga united iwi and protected land.",
+          "Consequences can last for generations."
+        ]
+      },
+      {
+        icon:"🗺️", title:"Map",
+        idea:"Boundaries / crossing lines",
+        correct:"Crossing into Waikato was a key turning point.",
+        choices:[
+          "Crossing into Waikato was a key turning point.",
+          "Political organisation can be misread as rebellion.",
+          "History is shaped by choices and consequences."
+        ]
+      },
+      {
+        icon:"⚔️", title:"Sword",
+        idea:"Force / pre-emptive action",
+        correct:"The invasion was pre-emptive: acting before being attacked.",
+        choices:[
+          "The invasion was pre-emptive: acting before being attacked.",
+          "The background explains who Grey was.",
+          "The paragraph builder helps write a conclusion."
+        ]
+      },
+      {
+        icon:"🌿", title:"Whenua",
+        idea:"Land / long-term impact",
+        correct:"Land loss and disruption created wounds that remained.",
+        choices:[
+          "Land loss and disruption created wounds that remained.",
+          "Headings help track time order.",
+          "A handshake means agreement."
+        ]
+      }
+    ];
+
+    // Shuffle helper
+    function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; } return arr; }
+
+    function renderSymbolMatch(){
+      const grid=document.getElementById('symbolMatch');
+      grid.innerHTML='';
+      symbolData.forEach((sym)=>{
+        const card=document.createElement('div');
+        card.className='symbol-card';
+        const icon=document.createElement('div');
+        icon.className='symbol-icon';
+        icon.textContent=sym.icon;
+        const title=document.createElement('div');
+        title.innerHTML = `<strong>${sym.title}</strong> <span style="color:var(--muted);font-weight:400">— ${sym.idea}</span>`;
+
+        const choices=document.createElement('div');
+        choices.className='choices';
+
+        const opts=shuffle([...sym.choices]);
+        opts.forEach(opt=>{
+          const btn=document.createElement('button');
+          btn.className='choice-btn';
+          btn.textContent=opt;
+          btn.addEventListener('click',()=>{
+            if(btn.textContent===sym.correct){
+              btn.classList.remove('wrong'); btn.classList.add('correct');
+              choices.querySelectorAll('button').forEach(b=>{ b.disabled=true; if(b!==btn){ b.style.opacity=.6; } });
+              updateSymbolStatus();
+            } else {
+              btn.classList.add('wrong');
+              setTimeout(()=>btn.classList.remove('wrong'), 800);
+            }
+          });
+          choices.appendChild(btn);
+        });
+
+        card.appendChild(icon);
+        card.appendChild(title);
+        card.appendChild(choices);
+        grid.appendChild(card);
+      });
+      updateSymbolStatus();
+    }
+
+    function updateSymbolStatus(){
+      const total = symbolData.length;
+      const solved = document.querySelectorAll('.choice-btn.correct').length;
+      const status=document.getElementById('symbolStatus');
+      if(solved===0){
+        status.textContent = "Match each symbol to the most fitting idea. ✅ turns green when correct.";
+      } else if(solved<total){
+        status.textContent = `Nice! ${solved}/${total} matched. Keep going…`;
+      } else {
+        status.textContent = "All matched — ka pai! Reflect: Which symbol best captures the biggest turning point in the story, and why?";
+      }
+    }
+
+    // Render on load
+    renderSymbolMatch();
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    function showTab(name){
+      const story = document.getElementById('storySection');
+      const context = document.getElementById('contextSection');
+      if(name==='context'){ story.style.display='none'; context.style.display='block'; }
+      else { story.style.display='block'; context.style.display='none'; }
+      tabBtns.forEach(b=>{
+        if(b.dataset.tab===name){ b.classList.add('active'); b.style.borderColor='var(--accent)'; }
+        else { b.classList.remove('active'); b.style.borderColor='var(--line)'; }
+      });
+    }
+    tabBtns.forEach(btn=>btn.addEventListener('click',()=>showTab(btn.dataset.tab)));
+    // default to story tab active
+    showTab('story');
+  </script>
+</body>
+</html>
